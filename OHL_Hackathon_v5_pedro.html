@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OHL AI Hackathon 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --black: #000000;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f7;
+            --gray-200: #e8e8ed;
+            --gray-400: #86868b;
+            --gray-600: #6e6e73;
+            --gray-800: #1d1d1f;
+            --blue: #0071e3;
+            --blue-light: #2997ff;
+            --purple: #a855f7;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-blue: linear-gradient(135deg, #0071e3, #34d399);
+            --gradient-warm: linear-gradient(135deg, #f97316, #ec4899);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 24px rgba(0,0,0,0.06);
+            --shadow-lg: 0 12px 48px rgba(0,0,0,0.08);
+            --radius: 20px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--white);
+            color: var(--gray-800);
+            overflow: hidden;
+            height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Slide system */
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 120px;
+            opacity: 0;
+            transform: scale(0.98) translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: all;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            transform: scale(0.98) translateY(-20px);
+        }
+
+        /* Dark slides */
+        .slide-dark {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .slide-dark .subtitle { color: rgba(255,255,255,0.6); }
+        .slide-dark .text-muted { color: rgba(255,255,255,0.5); }
+
+        /* Typography — Apple style */
+        h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--gray-600);
+            letter-spacing: -0.01em;
+        }
+
+        .text-muted {
+            color: var(--gray-400);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .text-large {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: var(--gray-600);
+            max-width: 680px;
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-blue {
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--gray-100);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .card h3 {
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Dark card variant */
+        .card-dark {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .card-dark:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .card-dark h3 { color: var(--white); }
+        .card-dark p { color: rgba(255,255,255,0.6); }
+
+        /* Timeline */
+        .timeline {
+            max-width: 600px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .timeline-item:last-child { border-bottom: none; }
+
+        .timeline-time {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--blue);
+            min-width: 70px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timeline-desc {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+        }
+
+        /* Lists */
+        .clean-list {
+            list-style: none;
+            max-width: 700px;
+            width: 100%;
+            margin-top: 32px;
+        }
+
+        .clean-list li {
+            font-size: 1.15rem;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .clean-list li:last-child { border-bottom: none; }
+
+        .clean-list .icon {
+            font-size: 1.3rem;
+            width: 32px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Prompt boxes */
+        .prompt-example {
+            background: var(--gray-100);
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin: 12px 0;
+            max-width: 800px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .prompt-example.dark {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .prompt-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            color: var(--gray-400);
+        }
+
+        .prompt-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--gray-800);
+        }
+
+        .prompt-example.dark .prompt-text {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .prompt-bad .prompt-label { color: #ef4444; }
+        .prompt-good .prompt-label { color: #10b981; }
+
+        /* Two columns */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .col-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .col-list li {
+            padding: 10px 0;
+            font-size: 1.05rem;
+            color: var(--gray-600);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .slide-dark .col-list li {
+            color: rgba(255,255,255,0.6);
+            border-bottom-color: rgba(255,255,255,0.08);
+        }
+
+        /* Pill badges */
+        .pill {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .pill-blue { background: rgba(0,113,227,0.1); color: var(--blue); }
+        .pill-purple { background: rgba(168,85,247,0.1); color: var(--purple); }
+        .pill-green { background: rgba(16,185,129,0.1); color: #10b981; }
+
+        /* Do/Don't */
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 32px;
+        }
+
+        .do-box, .dont-box {
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: left;
+        }
+
+        .do-box {
+            background: rgba(16, 185, 129, 0.04);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .dont-box {
+            background: rgba(239, 68, 68, 0.04);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        .do-box h3 { color: #10b981; }
+        .dont-box h3 { color: #ef4444; }
+
+        .do-box ul, .dont-box ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px;
+        }
+
+        .do-box li, .dont-box li {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 20px;
+            border-radius: 100px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--gray-800);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--gray-100);
+        }
+
+        .nav-counter {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            min-width: 50px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--gradient-blue);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide { padding: 40px 24px; }
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; gap: 24px; }
+            .do-dont-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+
+    <div class="slide-container" id="slideContainer">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" data-slide="1">
+            <p style="font-size: 1rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 24px;">OHL Team &bull; May 21, 2026</p>
+            <h1 style="font-size: 5.5rem;" class="gradient-text">OHL AI Hackathon</h1>
+            <p style="font-size: 1.4rem; color: var(--gray-600); margin-top: 16px; font-weight: 300;">Hands-on AI exploration</p>
+        </div>
+
+        <!-- Slide 2: Goals for the session -->
+        <div class="slide" data-slide="2">
+            <h2>Goals for the session</h2>
+            <p class="text-large" style="margin-top: 24px;">You'll work in teams, pick a business challenge, and use AI tools to build a scrappy prototype. No technical experience needed.</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 40px;">
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">🧠</span>
+                    <h3>Experiment</h3>
+                    <p>Try AI tools in a creative, low-pressure environment</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">🤝</span>
+                    <h3>Collaborate</h3>
+                    <p>Cross-functional teams tackling real problems together</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">⚡</span>
+                    <h3>Ship</h3>
+                    <p>Build something tangible — scrappy beats polished</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Agenda -->
+        <div class="slide" data-slide="3">
+            <h2>Agenda for the day</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-time">11:00</span>
+                    <span class="timeline-desc">Welcome and Tools Introduction</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">11:30</span>
+                    <span class="timeline-desc">Prompting Best Practices</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">11:45</span>
+                    <span class="timeline-desc">Teams & Themes</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">12:00</span>
+                    <span class="timeline-desc">Hack Time – test, iterate and build</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">13:30</span>
+                    <span class="timeline-desc">Break</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">14:00</span>
+                    <span class="timeline-desc">Pitch</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Tools -->
+        <div class="slide" data-slide="4">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Your Toolkit</p>
+            <h2>Four tools.<br><span class="gradient-text-blue">Infinite possibilities.</span></h2>
+            <div class="cards-grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 32px; gap: 16px;">
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 12px;">🐙 Orcha</h3>
+                    <p style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 12px;">AI workflow orchestration</p>
+                    <ul style="list-style: none; padding: 0; font-size: 0.78rem; color: var(--gray-600); line-height: 1.8;">
+                        <li>→ Document processing</li>
+                        <li>→ Data extraction</li>
+                        <li>→ Report generation</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 12px;">🧠 AKI</h3>
+                    <p style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 12px;">AI coding & writing assistant</p>
+                    <ul style="list-style: none; padding: 0; font-size: 0.78rem; color: var(--gray-600); line-height: 1.8;">
+                        <li>→ Brainstorming & ideation</li>
+                        <li>→ Writing & summarization</li>
+                        <li>→ Quick prototyping</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 12px;">📈 Quick</h3>
+                    <p style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 12px;">AI-powered data viz</p>
+                    <ul style="list-style: none; padding: 0; font-size: 0.78rem; color: var(--gray-600); line-height: 1.8;">
+                        <li>→ Dashboards from raw data</li>
+                        <li>→ Spotting trends</li>
+                        <li>→ Executive summaries</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 12px;">📡 Emissary</h3>
+                    <p style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 12px;">AI agent deployment</p>
+                    <ul style="list-style: none; padding: 0; font-size: 0.78rem; color: var(--gray-600); line-height: 1.8;">
+                        <li>→ Automating operations</li>
+                        <li>→ Cross-system orchestration</li>
+                        <li>→ Process monitoring</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--gray-400); margin-top: 20px;">All tools require local installation</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- NEW SECTION: Concepts (slides 5–12)          -->
+        <!-- ============================================ -->
+
+        <!-- Slide 5: Software is just instructions -->
+        <div class="slide" data-slide="5">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">A Quick Refresher</p>
+            <h2>Software is just<br><span class="gradient-text-blue">instructions.</span></h2>
+            <p class="text-large" style="margin-top: 24px;">Code is a recipe. The computer follows it, step by step, exactly as written. No magic, no judgement.</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 40px;">
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">📜</span>
+                    <h3>Recipe</h3>
+                    <p>"Add 200g of flour. Mix for 2 minutes. Bake at 180°C."</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">💻</span>
+                    <h3>Code</h3>
+                    <p>"Read this file. For each row, calculate the total. Save the result."</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">🤖</span>
+                    <h3>AI prompt</h3>
+                    <p>A recipe written in plain English, that the model interprets and executes.</p>
+                </div>
+            </div>
+            <p class="text-muted" style="margin-top: 32px; max-width: 700px; text-align: center;">AI didn't replace code. It just lets you write some of the steps in English instead of Python.</p>
+        </div>
+
+        <!-- Slide 6: Frontend, Backend, Database -->
+        <div class="slide" data-slide="6">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">How software is built</p>
+            <h2>Three parts.<br><span class="gradient-text">One restaurant.</span></h2>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 40px;">
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">🍽️</span>
+                    <h3>Frontend</h3>
+                    <p style="margin-bottom: 10px;"><em>The dining room.</em></p>
+                    <p>What you see and click. Buttons, charts, forms. Lives in your browser.</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">👨‍🍳</span>
+                    <h3>Backend</h3>
+                    <p style="margin-bottom: 10px;"><em>The kitchen.</em></p>
+                    <p>Where the work happens. Logic, calculations, decisions. Lives on servers.</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">🗄️</span>
+                    <h3>Database</h3>
+                    <p style="margin-bottom: 10px;"><em>The pantry.</em></p>
+                    <p>Where data is stored. Customers, orders, reports. Tables and rows.</p>
+                </div>
+            </div>
+            <p class="text-muted" style="margin-top: 32px; max-width: 800px; text-align: center;">Orcha and AKI are <strong>backends</strong> with a chat frontend. They reach into databases and other systems to do work.</p>
+        </div>
+
+        <!-- Slide 7: APIs and JSON -->
+        <div class="slide" data-slide="7">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">The plumbing</p>
+            <h2>How systems<br><span class="gradient-text-blue">talk to each other.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">A webpage is built for humans. An <strong>API</strong> is built for other software. Same data, no decoration.</p>
+            <div class="two-col" style="margin-top: 32px;">
+                <div>
+                    <h3 style="margin-bottom: 12px;">📨 Request</h3>
+                    <p style="color: var(--gray-600); font-size: 1rem; line-height: 1.6;">Your app asks: "Give me last week's orders for Dubai."</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 12px;">📦 Response (JSON)</h3>
+                    <div style="background: var(--gray-100); border-radius: 12px; padding: 16px; font-family: 'SF Mono', Monaco, monospace; font-size: 0.85rem; color: var(--gray-800); line-height: 1.5;">
+{ "city": "Dubai",<br>&nbsp;&nbsp;"orders": 1247,<br>&nbsp;&nbsp;"on_time": 0.94 }
+                    </div>
+                </div>
+            </div>
+            <p class="text-muted" style="margin-top: 32px; max-width: 800px; text-align: center;">Every AI tool is doing the same thing under the hood: sending requests, getting JSON back. <strong>Same plumbing, different cargo.</strong></p>
+        </div>
+
+        <!-- Slide 8: AI vocabulary, nested -->
+        <div class="slide" data-slide="8">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">60 seconds of vocabulary</p>
+            <h2>AI, ML, GenAI, LLM.<br><span class="gradient-text">Not the same thing.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">You'll hear these words used interchangeably in meetings. They're nested — like Russian dolls.</p>
+            <div style="margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 0;">
+                <div style="border: 2px solid #667eea; border-radius: 20px; padding: 18px 40px; width: 560px; text-align: center; background: rgba(102,126,234,0.04);">
+                    <strong style="color: #667eea;">AI</strong> <span style="color: var(--gray-600); font-size: 0.95rem;">— anything that mimics human intelligence</span>
+                    <div style="border: 2px solid #764ba2; border-radius: 16px; padding: 16px 32px; margin-top: 14px; background: rgba(118,75,162,0.04);">
+                        <strong style="color: #764ba2;">ML</strong> <span style="color: var(--gray-600); font-size: 0.95rem;">— AI that learns from data</span>
+                        <div style="border: 2px solid #a855f7; border-radius: 14px; padding: 14px 28px; margin-top: 12px; background: rgba(168,85,247,0.05);">
+                            <strong style="color: #a855f7;">GenAI</strong> <span style="color: var(--gray-600); font-size: 0.95rem;">— ML that creates content</span>
+                            <div style="border: 2px solid var(--blue); border-radius: 12px; padding: 12px 22px; margin-top: 10px; background: rgba(0,113,227,0.05);">
+                                <strong style="color: var(--blue);">LLM</strong> <span style="color: var(--gray-600); font-size: 0.95rem;">— GenAI for text. Claude, GPT, Nova.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Anatomy of an AI app -->
+        <div class="slide" data-slide="9">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Anatomy of an AI app</p>
+            <h2>A brain.<br><span class="gradient-text-blue">With a toolbox.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">An AI agent isn't just a chatbot. It's a model, plus instructions, plus tools it can actually use.</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 36px;">
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">🧠</span>
+                    <h3>Model</h3>
+                    <p style="margin-bottom: 8px;"><em>The brain.</em></p>
+                    <p>Reads, reasons, writes. Claude, GPT, Nova.</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">📋</span>
+                    <h3>Skills</h3>
+                    <p style="margin-bottom: 8px;"><em>How to think about a task.</em></p>
+                    <p>"When you write a QBR, follow this format. Use these sources."</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">🔌</span>
+                    <h3>MCPs</h3>
+                    <p style="margin-bottom: 8px;"><em>What it can actually do.</em></p>
+                    <p>Connectors to Outlook, Quip, Andes, internal APIs. The agent's hands.</p>
+                </div>
+            </div>
+            <p class="text-muted" style="margin-top: 28px; max-width: 800px; text-align: center;">Without skills and MCPs, an AI is generic. With them, it behaves like a trained specialist on your team.</p>
+        </div>
+
+        <!-- Slide 10: Pick the right brain -->
+        <div class="slide" data-slide="10">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Models</p>
+            <h2>Pick the<br><span class="gradient-text">right brain.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">Each model is a tradeoff between speed, cost, and intelligence. Match the model to the task.</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 36px;">
+                <div class="card" style="text-align: left;">
+                    <h3 style="margin-bottom: 6px;">Haiku</h3>
+                    <p style="font-size: 0.85rem; color: var(--blue); font-weight: 600; margin-bottom: 10px;">Fast · Cheap</p>
+                    <p style="margin-bottom: 12px;">Short, simple, high volume.</p>
+                    <p style="font-size: 0.85rem; color: var(--gray-400); font-style: italic;">"Translate this line of marketing copy."</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <h3 style="margin-bottom: 6px;">Sonnet</h3>
+                    <p style="font-size: 0.85rem; color: var(--purple); font-weight: 600; margin-bottom: 10px;">Balanced · Workhorse</p>
+                    <p style="margin-bottom: 12px;">Daily work with moderate reasoning.</p>
+                    <p style="font-size: 0.85rem; color: var(--gray-400); font-style: italic;">"Write this week's launch report from 3 sources."</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <h3 style="margin-bottom: 6px;">Opus</h3>
+                    <p style="font-size: 0.85rem; color: #10b981; font-weight: 600; margin-bottom: 10px;">Slow · Expensive · Smart</p>
+                    <p style="margin-bottom: 12px;">Complex, multi-step reasoning.</p>
+                    <p style="font-size: 0.85rem; color: var(--gray-400); font-style: italic;">"Draft a 3-year regional expansion strategy."</p>
+                </div>
+            </div>
+            <p class="text-muted" style="margin-top: 24px; max-width: 800px; text-align: center;">Other model families: GPT (OpenAI), Gemini (Google), Llama (Meta), Nova (Amazon). Same idea, different vendors.</p>
+        </div>
+
+        <!-- Slide 11: Amazon's AI stack -->
+        <div class="slide slide-dark" data-slide="11">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 16px;">Amazon's AI Stack</p>
+            <h2 style="color: var(--white);">Why your data is<br><span class="gradient-text-blue">safer here.</span></h2>
+            <p class="text-large" style="margin-top: 16px; color: rgba(255,255,255,0.7);">Orcha, AKI, Quick and Emissary all run on Amazon infrastructure — not on the public internet.</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 36px; max-width: 900px;">
+                <div class="card card-dark" style="text-align: left;">
+                    <span class="card-icon">🏗️</span>
+                    <h3>Bedrock</h3>
+                    <p>AWS's managed service for running LLMs. Models like Claude run inside Amazon's cloud — your prompts never leave.</p>
+                </div>
+                <div class="card card-dark" style="text-align: left;">
+                    <span class="card-icon">🔐</span>
+                    <h3>Midway</h3>
+                    <p>Amazon's auth system. It's why these tools can read your Quip, Outlook, Andes — without you pasting credentials.</p>
+                </div>
+                <div class="card card-dark" style="text-align: left;">
+                    <span class="card-icon">🌐</span>
+                    <h3>External AI</h3>
+                    <p style="color: rgba(255,255,255,0.7);">ChatGPT, Claude.ai. Public, easy, but <strong style="color: #ef4444;">never paste internal data.</strong></p>
+                </div>
+                <div class="card card-dark" style="text-align: left;">
+                    <span class="card-icon">🛡️</span>
+                    <h3>Internal AI</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Orcha, AKI, Quick. Same model power, but governed by Amazon's data handling rules. <strong style="color: #10b981;">Use these for internal data.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Limits and trust -->
+        <div class="slide" data-slide="12">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Trust, but verify</p>
+            <h2>AI is confident.<br><span class="gradient-text-blue">Not always right.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">Knowing where AI breaks is as important as knowing where it shines.</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 36px;">
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">👻</span>
+                    <h3>Hallucinations</h3>
+                    <p>Made-up numbers, fake citations, invented sources. Always verify specifics before sharing.</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">📏</span>
+                    <h3>Context window</h3>
+                    <p>The AI's short-term memory. Long docs get truncated. Long chats forget the start.</p>
+                </div>
+                <div class="card" style="text-align: left;">
+                    <span class="card-icon">🚫</span>
+                    <h3>Data boundaries</h3>
+                    <p>Customer PII, comp data, unreleased financials — never paste into third-party AI tools.</p>
+                </div>
+            </div>
+            <div class="do-dont-grid" style="margin-top: 28px;">
+                <div class="do-box">
+                    <h3>✅ Trust AI for</h3>
+                    <ul>
+                        <li>First drafts and outlines</li>
+                        <li>Summarizing long documents</li>
+                        <li>Brainstorming options</li>
+                        <li>Reformatting and rewording</li>
+                    </ul>
+                </div>
+                <div class="dont-box">
+                    <h3>⚠️ Verify before trusting</h3>
+                    <ul>
+                        <li>Specific numbers and dates</li>
+                        <li>Names, citations, sources</li>
+                        <li>Anything you'd put in a doc with your name on it</li>
+                        <li>Anything affecting a real decision</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- NEW SECTION: Tools deep-dives (slides 13–16) -->
+        <!-- ============================================ -->
+
+        <!-- Slide 13: AKI -->
+        <div class="slide" data-slide="13">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Tool 1 of 4</p>
+            <h2>🧠 AKI<br><span class="gradient-text-blue">Your everyday AI coworker.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">A chat + coding assistant that lives next to you. It can read your files, write code, and run it — locally on your machine.</p>
+            <div class="two-col" style="margin-top: 36px;">
+                <div>
+                    <h3 style="margin-bottom: 16px;">Use it when you need to…</h3>
+                    <ul class="col-list">
+                        <li>→ Draft, summarize, rewrite</li>
+                        <li>→ Brainstorm ideas or angles</li>
+                        <li>→ Analyze a CSV or document</li>
+                        <li>→ Build a quick prototype or script</li>
+                        <li>→ Explain code or concepts</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 16px;">Think of it as…</h3>
+                    <p style="color: var(--gray-600); font-size: 1.05rem; line-height: 1.7;">A pair-programmer that also writes. Smart, fast, and never tired. You describe what you want — it drafts, you steer.</p>
+                </div>
+            </div>
+            <div class="prompt-example prompt-good" style="margin-top: 28px;">
+                <div class="prompt-label">✅ Example prompt</div>
+                <div class="prompt-text">"Read these three weekly reports in my Downloads folder. Find the top 3 recurring themes. Output a 5-bullet summary I can paste into Quip."</div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Orcha -->
+        <div class="slide" data-slide="14">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Tool 2 of 4</p>
+            <h2>🐙 Orcha<br><span class="gradient-text">Workflows that chain AI steps.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">An orchestration platform. You assemble skills (how to think) and MCPs (what to do) into agents that run repeatable workflows.</p>
+            <div class="two-col" style="margin-top: 36px;">
+                <div>
+                    <h3 style="margin-bottom: 16px;">Use it when you need to…</h3>
+                    <ul class="col-list">
+                        <li>→ Process documents at scale</li>
+                        <li>→ Extract data from messy inputs</li>
+                        <li>→ Generate recurring reports</li>
+                        <li>→ Chain multiple AI steps together</li>
+                        <li>→ Connect to internal systems via MCPs</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 16px;">Think of it as…</h3>
+                    <p style="color: var(--gray-600); font-size: 1.05rem; line-height: 1.7;">A factory line for AI work. Each step has a job. Once you build it, it runs the same way every time.</p>
+                </div>
+            </div>
+            <div class="prompt-example prompt-good" style="margin-top: 28px;">
+                <div class="prompt-label">✅ Example workflow</div>
+                <div class="prompt-text">"Every Monday at 9am: pull last week's escalation tickets, classify them by root cause, draft a summary, and post it to the team Slack channel."</div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Quick -->
+        <div class="slide" data-slide="15">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Tool 3 of 4</p>
+            <h2>📈 Quick<br><span class="gradient-text-blue">Talk to your data.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">Amazon Q in QuickSight. Ask a question in plain English — get a chart, a table, or a summary back. No SQL required.</p>
+            <div class="two-col" style="margin-top: 36px;">
+                <div>
+                    <h3 style="margin-bottom: 16px;">Use it when you need to…</h3>
+                    <ul class="col-list">
+                        <li>→ Build a dashboard from raw data</li>
+                        <li>→ Spot trends without writing queries</li>
+                        <li>→ Generate executive summaries</li>
+                        <li>→ Answer "what happened last week?" fast</li>
+                        <li>→ Explore a dataset before committing to it</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 16px;">Think of it as…</h3>
+                    <p style="color: var(--gray-600); font-size: 1.05rem; line-height: 1.7;">An analyst who reads SQL so you don't have to. Point it at a dataset, ask a question, get a chart.</p>
+                </div>
+            </div>
+            <div class="prompt-example prompt-good" style="margin-top: 28px;">
+                <div class="prompt-label">✅ Example prompt</div>
+                <div class="prompt-text">"Show last-mile delivery success rate by city for Q1 2026. Highlight the worst performer and break it down by week."</div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Emissary -->
+        <div class="slide" data-slide="16">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Tool 4 of 4</p>
+            <h2>📡 Emissary<br><span class="gradient-text">AI that takes action.</span></h2>
+            <p class="text-large" style="margin-top: 16px;">An agent deployment platform. Goes beyond chatting — Emissary agents click buttons, fill forms, and operate across systems.</p>
+            <div class="two-col" style="margin-top: 36px;">
+                <div>
+                    <h3 style="margin-bottom: 16px;">Use it when you need to…</h3>
+                    <ul class="col-list">
+                        <li>→ Automate operational workflows</li>
+                        <li>→ Monitor processes and respond to events</li>
+                        <li>→ Hand off work between systems</li>
+                        <li>→ Replace repetitive manual clicking</li>
+                        <li>→ Triage incoming tickets or requests</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 16px;">Think of it as…</h3>
+                    <p style="color: var(--gray-600); font-size: 1.05rem; line-height: 1.7;">An intern who can actually click buttons. You define the rules, it runs the operation 24/7.</p>
+                </div>
+            </div>
+            <div class="prompt-example prompt-good" style="margin-top: 28px;">
+                <div class="prompt-label">✅ Example workflow</div>
+                <div class="prompt-text">"When an exception lands in queue X: classify the issue, draft a response, route to the right owner, and notify me only if it needs my approval."</div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Prompt Engineering + CRAFT -->
+        <div class="slide" data-slide="17">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Prompt Engineering</p>
+            <h2 style="max-width: 700px; text-align: center;">Better input.<br><span class="gradient-text-blue">Better output.</span></h2>
+            <ul class="clean-list" style="margin-top: 32px;">
+                <li><span class="icon" style="font-weight: 700; color: var(--blue);">C</span> <strong>Context</strong> — Set the scene. What's the situation?</li>
+                <li><span class="icon" style="font-weight: 700; color: var(--blue);">R</span> <strong>Role</strong> — Who should the AI be? (analyst, writer, advisor)</li>
+                <li><span class="icon" style="font-weight: 700; color: var(--blue);">A</span> <strong>Action</strong> — What exactly should it do?</li>
+                <li><span class="icon" style="font-weight: 700; color: var(--blue);">F</span> <strong>Format</strong> — How should the output look?</li>
+                <li><span class="icon" style="font-weight: 700; color: var(--blue);">T</span> <strong>Tone</strong> — What style? (professional, concise, casual)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Prompt Examples + Tips -->
+        <div class="slide" data-slide="18">
+            <h2>See the difference.</h2>
+            <div style="max-width: 800px; width: 100%; margin-top: 32px;">
+                <div class="prompt-example prompt-bad">
+                    <div class="prompt-label">❌ Vague</div>
+                    <div class="prompt-text">Tell me about our delivery performance</div>
+                </div>
+                <div class="prompt-example prompt-good" style="margin-top: 20px;">
+                    <div class="prompt-label">✅ Specific</div>
+                    <div class="prompt-text">You are a logistics analyst. Analyze last-mile delivery data for Q1 2026 in the UAE. Identify the top 3 root causes of late deliveries and suggest improvements. Format as a table: Issue | Impact (%) | Recommendation.</div>
+                </div>
+            </div>
+            <div class="do-dont-grid" style="margin-top: 32px;">
+                <div class="do-box">
+                    <h3>✅ Do</h3>
+                    <ul>
+                        <li>Break complex tasks into steps</li>
+                        <li>Provide examples of desired output</li>
+                        <li>Specify constraints clearly</li>
+                        <li>Iterate and refine</li>
+                        <li>Use "Act as a [role]" framing</li>
+                    </ul>
+                </div>
+                <div class="dont-box">
+                    <h3>❌ Don't</h3>
+                    <ul>
+                        <li>Use vague one-word prompts</li>
+                        <li>Assume AI knows your context</li>
+                        <li>Accept first output blindly</li>
+                        <li>Share confidential customer data</li>
+                        <li>Expect perfection on first try</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Advanced Techniques -->
+        <div class="slide" data-slide="19">
+            <h2><span class="gradient-text">Level up.</span></h2>
+            <div class="cards-grid" style="grid-template-columns: 1fr 1fr; margin-top: 32px; max-width: 900px;">
+                <div class="card">
+                    <h3>Chain of Thought</h3>
+                    <p>"Think step by step. First analyze X, then consider Y, finally recommend Z."</p>
+                </div>
+                <div class="card">
+                    <h3>Role Stacking</h3>
+                    <p>"You are a senior data scientist with expertise in logistics optimization."</p>
+                </div>
+                <div class="card">
+                    <h3>Few-Shot Examples</h3>
+                    <p>Show 2–3 examples of the input/output format before your actual request.</p>
+                </div>
+                <div class="card">
+                    <h3>Iterative Refinement</h3>
+                    <p>"Good. Now make it more concise, add metrics, and format as bullets."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teams -->
+        <div class="slide" data-slide="20">
+            <h2>Your team.</h2>
+            <p class="text-large">Cross-functional groups of 4–6 people. Mixed skills, shared curiosity.</p>
+            <ul class="clean-list">
+                <li><span class="icon">🎯</span> One business theme to explore</li>
+                <li><span class="icon">🛠</span> Full access to all four AI tools</li>
+                <li><span class="icon">🧭</span> A champion to guide you</li>
+                <li><span class="icon">🎤</span> 3–5 minutes to demo what you built</li>
+            </ul>
+        </div>
+
+        <!-- Themes -->
+        <div class="slide" data-slide="21">
+            <p style="font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 16px;">Challenge Themes</p>
+            <h2>Pick a problem.<br><span class="gradient-text">Build a solution.</span></h2>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 40px;">
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">📊</span>
+                    <h3>Reporting Workflows (XBRs)</h3>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">💰</span>
+                    <h3>Profitability and P&L Management</h3>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">🔍</span>
+                    <h3>Selection Discovery & Catalog Management</h3>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">💬</span>
+                    <h3>UX/CX/Marketing Improvements</h3>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">⚡</span>
+                    <h3>Personal Productivity</h3>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">🏷️</span>
+                    <h3>Deal Negotiations and Workflows</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Before You Start -->
+        <div class="slide" data-slide="22">
+            <h2>🚀 Before you start</h2>
+            <p class="text-large" style="margin-bottom: 24px;">15 min alignment</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 16px;">
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 8px;">Define the problem</h3>
+                    <p style="font-size: 0.85rem; color: var(--gray-600); line-height: 1.6;">Agree on a one-sentence problem statement, written down. Avoids the group drifting mid-session.</p>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 8px;">Define "done"</h3>
+                    <p style="font-size: 0.85rem; color: var(--gray-600); line-height: 1.6;">What does a good output look like? A demo? A doc? A prototype?</p>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 8px;">Split the problem</h3>
+                    <p style="font-size: 0.85rem; color: var(--gray-600); line-height: 1.6;">Break into 2–3 angles so sub-groups can explore in parallel if needed.</p>
+                </div>
+            </div>
+            <div class="do-dont-grid" style="margin-top: 24px; max-width: 900px;">
+                <div class="do-box">
+                    <h3>💡 Tips for the session</h3>
+                    <ul>
+                        <li>Start small — pick the smallest slice that proves the idea</li>
+                        <li>Build the workflow first, worry about quality later</li>
+                        <li>Use manual/sample data to start — don't wait for perfect pipelines</li>
+                        <li>Timebox: 20 min per approach, then pivot if stuck</li>
+                        <li>Document as you go — paste outputs into your team Quip</li>
+                    </ul>
+                </div>
+                <div class="do-box">
+                    <h3>🔭 Think end-to-end</h3>
+                    <ul>
+                        <li>Map every stakeholder who touches the process</li>
+                        <li>Keep asking "what decision does this enable?"</li>
+                        <li>A rough end-to-end prototype beats a perfect single step</li>
+                        <li>Don't over-engineer the middle — keep moving toward output</li>
+                        <li>Think about scaling later, prove the concept first</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Team Structure -->
+        <div class="slide" data-slide="23">
+            <h2>Better together.</h2>
+            <p class="text-large" style="margin-bottom: 24px;">Suggested team flow</p>
+            <div class="cards-grid" style="grid-template-columns: 1fr 1fr; margin-top: 16px; gap: 16px;">
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">Set Up Your Stack <span style="color: var(--gray-400); font-weight: 400; font-size: 0.8rem;">(5 min)</span></h3>
+                    <ul style="list-style: none; padding: 0; font-size: 0.82rem; color: var(--gray-600); line-height: 1.9;">
+                        <li>→ <strong>Slack</strong> — one channel, drop links & updates</li>
+                        <li>→ <strong>Quip</strong> — one shared doc for everything</li>
+                        <li>→ <strong>Shared screen</strong> — one person shares at all times</li>
+                        <li>→ <strong>On a call</strong> — remote members on Zoom/Chime from the start</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">Define Before You Build <span style="color: var(--gray-400); font-weight: 400; font-size: 0.8rem;">(15 min)</span></h3>
+                    <ul style="list-style: none; padding: 0; font-size: 0.82rem; color: var(--gray-600); line-height: 1.9;">
+                        <li>→ What is the problem? — one sentence, agreed by all</li>
+                        <li>→ What pain does it address? — who, how often, time cost</li>
+                        <li>→ What does "done" look like? — demo, doc, prototype?</li>
+                        <li>→ What tools will we use? — ask the tools how they can help</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cards-grid" style="grid-template-columns: 1fr 1fr; margin-top: 16px; gap: 16px;">
+                <div class="card" style="text-align: left; padding: 20px;">
+                    <h3 style="margin-bottom: 10px;">Split, Build, Move</h3>
+                    <ul style="list-style: none; padding: 0; font-size: 0.82rem; color: var(--gray-600); line-height: 1.9;">
+                        <li>→ All members actively using AI tools — no passengers</li>
+                        <li>→ Split into parallel workstreams where possible</li>
+                        <li>→ Stuck for 15–20 min? Flag it and move on</li>
+                        <li>→ Drop updates in Slack — short and frequent</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align: left; padding: 20px; background: var(--gray-100); border: none;">
+                    <h3 style="margin-bottom: 10px;">🎯 The One Rule</h3>
+                    <p style="font-size: 0.9rem; color: var(--gray-800); line-height: 1.7;"><strong>Bias toward action.</strong> The goal is a working concept by end of session, not a perfect one. Get something in front of the group, react to it, improve it. Done is better than perfect.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Demo format -->
+        <div class="slide" data-slide="24">
+            <h2>Demo time.</h2>
+            <p class="text-large" style="margin-bottom: 40px;">5 minute pitch</p>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">💡</span>
+                    <h3>The Problem</h3>
+                    <p>What challenge did you tackle?</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">🛠</span>
+                    <h3>The Solution</h3>
+                    <p>What did you build? Show it.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-icon">🚀</span>
+                    <h3>The Impact</h3>
+                    <p>How could this scale?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Let's go -->
+        <div class="slide" data-slide="25">
+            <h1 style="font-size: 5rem;" class="gradient-text">Let's build.</h1>
+            <p style="font-size: 1.3rem; color: var(--gray-600); margin-top: 16px; font-weight: 300;">Find your team. Choose your problem statement. Start Building.</p>
+            <div style="margin-top: 40px; display: flex; gap: 12px;">
+                <span class="pill pill-purple">Orcha</span>
+                <span class="pill pill-blue">AKI</span>
+                <span class="pill pill-green">Quick</span>
+                <span class="pill pill-purple">Emissary</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <button class="nav-btn" onclick="changeSlide(-1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="nav-counter" id="counter">1 / 25</span>
+        <button class="nav-btn" onclick="changeSlide(1)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </nav>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 25;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                slide.classList.remove('active', 'prev');
+            });
+
+            const target = document.querySelector(`[data-slide="${n}"]`);
+            if (target) target.classList.add('active');
+
+            slides.forEach(slide => {
+                const num = parseInt(slide.dataset.slide);
+                if (num < n) slide.classList.add('prev');
+            });
+
+            document.getElementById('counter').textContent = `${n} / ${totalSlides}`;
+            document.getElementById('progress').style.width = `${(n / totalSlides) * 100}%`;
+        }
+
+        function changeSlide(dir) {
+            currentSlide += dir;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+        });
+
+        let touchX = 0;
+        document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+        document.addEventListener('touchend', e => {
+            const diff = touchX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+        });
+
+        showSlide(1);
+    </script>
+</body>
+</html>

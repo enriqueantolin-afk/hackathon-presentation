@@ -1,0 +1,1136 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OHL AI Hackathon 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --amz-orange: #ff9900;
+            --amz-orange-dark: #e88b00;
+            --amz-dark: #131921;
+            --amz-dark-light: #232f3e;
+            --amz-blue: #37475a;
+            --amz-teal: #007185;
+            --amz-teal-light: #00a8b5;
+            --amz-yellow: #ffd814;
+            --amz-yellow-hover: #f7ca00;
+            --amz-star: #ffa41c;
+            --amz-white: #ffffff;
+            --amz-gray: #565959;
+            --amz-gray-light: #f0f2f2;
+            --amz-link: #007185;
+            --amz-red: #cc0c39;
+            --amz-green: #067d62;
+        }
+
+        body {
+            font-family: 'Inter', 'Amazon Ember', Arial, sans-serif;
+            background: var(--amz-white);
+            color: var(--amz-dark);
+            overflow: hidden;
+            height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Amazon Top Nav */
+        .amz-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--amz-dark);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 1000;
+            gap: 20px;
+        }
+
+        .amz-logo {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .amz-logo svg {
+            height: 30px;
+        }
+
+        .amz-logo-text {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .amz-logo-sub {
+            color: var(--amz-orange);
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .amz-search {
+            flex: 1;
+            max-width: 600px;
+            height: 38px;
+            display: flex;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .amz-search-cat {
+            background: var(--amz-gray-light);
+            border: none;
+            padding: 0 12px;
+            font-size: 0.75rem;
+            color: var(--amz-gray);
+            border-right: 1px solid #ccc;
+            white-space: nowrap;
+        }
+
+        .amz-search-input {
+            flex: 1;
+            border: none;
+            padding: 0 16px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .amz-search-btn {
+            background: var(--amz-orange);
+            border: none;
+            width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .amz-search-btn svg { width: 20px; height: 20px; }
+
+        .amz-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-left: auto;
+        }
+
+        .amz-nav-link {
+            color: white;
+            font-size: 0.8rem;
+            line-height: 1.2;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 3px;
+            border: 1px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .amz-nav-link:hover { border-color: white; }
+        .amz-nav-link strong { display: block; font-size: 0.85rem; }
+
+        .amz-cart {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            position: relative;
+        }
+
+        .amz-cart-count {
+            position: absolute;
+            top: -4px;
+            left: 12px;
+            background: var(--amz-orange);
+            color: var(--amz-dark);
+            font-size: 0.7rem;
+            font-weight: 800;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sub nav */
+        .amz-subnav {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 38px;
+            background: var(--amz-dark-light);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            z-index: 999;
+        }
+
+        .amz-subnav a {
+            color: white;
+            font-size: 0.8rem;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            border: 1px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .amz-subnav a:hover { border-color: white; }
+        .amz-subnav a.active { color: var(--amz-orange); font-weight: 600; }
+
+        /* Slide system */
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            padding-top: 98px;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 98px;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 98px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            transform: translateY(20px);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        /* Amazon Product Page style */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--amz-dark);
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--amz-dark);
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--amz-dark);
+            margin-bottom: 6px;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            color: var(--amz-red);
+            font-weight: 300;
+        }
+
+        .price-tag .symbol { font-size: 1rem; vertical-align: top; }
+
+        .prime-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--amz-dark);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .prime-badge .check { color: var(--amz-orange); }
+
+        /* Amazon button styles */
+        .amz-btn {
+            background: var(--amz-yellow);
+            border: 1px solid #f2c200;
+            border-radius: 20px;
+            padding: 10px 28px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .amz-btn:hover { background: var(--amz-yellow-hover); }
+
+        .amz-btn-orange {
+            background: var(--amz-orange);
+            border: 1px solid var(--amz-orange-dark);
+            color: var(--amz-dark);
+            border-radius: 20px;
+            padding: 10px 28px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Star rating */
+        .stars {
+            color: var(--amz-star);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            color: var(--amz-teal);
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+
+        /* Product cards */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 24px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #d5d9d9;
+            border-radius: 8px;
+            padding: 24px 20px;
+            transition: box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .product-card .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 1rem;
+            color: var(--amz-dark);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .product-card p {
+            font-size: 0.85rem;
+            color: var(--amz-gray);
+            line-height: 1.5;
+        }
+
+        .product-card .card-price {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--amz-red);
+            font-weight: 600;
+        }
+
+        .product-card .card-badge {
+            display: inline-block;
+            background: var(--amz-red);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Deal badge */
+        .deal-badge {
+            background: var(--amz-red);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            font-size: 0.8rem;
+            color: var(--amz-teal);
+            margin-bottom: 16px;
+            align-self: flex-start;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .breadcrumb span { color: var(--amz-gray); margin: 0 6px; }
+
+        /* Product detail layout */
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            max-width: 1100px;
+            width: 100%;
+            text-align: left;
+            align-items: start;
+        }
+
+        .product-image {
+            background: var(--amz-gray-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            aspect-ratio: 1;
+            border: 1px solid #d5d9d9;
+        }
+
+        .product-details h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .product-details .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 16px;
+        }
+
+        .product-details .feature-list li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--amz-gray);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .product-details .feature-list li::before {
+            content: '•';
+            color: var(--amz-dark);
+            font-weight: bold;
+            margin-top: -1px;
+        }
+
+        /* Buy box */
+        .buy-box {
+            border: 1px solid #d5d9d9;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 280px;
+        }
+
+        .buy-box .in-stock {
+            color: var(--amz-green);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        /* Timeline Amazon style */
+        .delivery-timeline {
+            max-width: 600px;
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .delivery-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #ededed;
+        }
+
+        .delivery-item:last-child { border-bottom: none; }
+
+        .delivery-time {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--amz-dark);
+            min-width: 70px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .delivery-desc {
+            font-size: 0.95rem;
+            color: var(--amz-gray);
+        }
+
+        .delivery-item .delivery-icon {
+            font-size: 1.2rem;
+            width: 28px;
+            text-align: center;
+        }
+
+        /* Review style list */
+        .review-list {
+            list-style: none;
+            max-width: 700px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .review-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid #ededed;
+            font-size: 0.95rem;
+            color: var(--amz-gray);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .review-list li:last-child { border-bottom: none; }
+        .review-list .r-icon { font-size: 1.2rem; width: 28px; text-align: center; flex-shrink: 0; }
+
+        /* Prompt comparison */
+        .prompt-box {
+            background: var(--amz-gray-light);
+            border: 1px solid #d5d9d9;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 10px 0;
+            max-width: 800px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .prompt-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .prompt-label.bad { color: var(--amz-red); }
+        .prompt-label.good { color: var(--amz-green); }
+
+        .prompt-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--amz-dark);
+        }
+
+        /* Two column */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 24px;
+            text-align: left;
+        }
+
+        .col-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .col-list li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--amz-gray);
+            border-bottom: 1px solid #ededed;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .col-list li::before {
+            content: '✓';
+            color: var(--amz-green);
+            font-weight: bold;
+        }
+
+        /* Do/Don't */
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .do-box, .dont-box {
+            border-radius: 8px;
+            padding: 24px;
+            text-align: left;
+        }
+
+        .do-box { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .dont-box { background: #fef2f2; border: 1px solid #fecaca; }
+
+        .do-box h3 { color: var(--amz-green); margin-bottom: 12px; }
+        .dont-box h3 { color: var(--amz-red); margin-bottom: 12px; }
+
+        .do-box ul, .dont-box ul { list-style: none; padding: 0; }
+        .do-box li, .dont-box li {
+            padding: 6px 0;
+            font-size: 0.85rem;
+            color: var(--amz-gray);
+        }
+
+        /* Bottom nav (cart-style) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--amz-gray-light);
+            border-top: 1px solid #d5d9d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            z-index: 1000;
+        }
+
+        .bottom-nav-btn {
+            background: var(--amz-yellow);
+            border: 1px solid #f2c200;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s;
+        }
+
+        .bottom-nav-btn:hover { background: var(--amz-yellow-hover); }
+
+        .bottom-nav-btn.orange {
+            background: var(--amz-orange);
+            border-color: var(--amz-orange-dark);
+            color: var(--amz-dark);
+            font-weight: 600;
+        }
+
+        .bottom-nav-counter {
+            font-size: 0.8rem;
+            color: var(--amz-gray);
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .progress-track {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(0,0,0,0.05);
+            z-index: 1001;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--amz-orange);
+            transition: width 0.4s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide { padding: 24px; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.6rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .product-layout { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; }
+            .do-dont-grid { grid-template-columns: 1fr; }
+            .amz-search { display: none; }
+            .amz-nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Amazon Nav Bar -->
+    <div class="amz-nav">
+        <div class="amz-logo">
+            <svg viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M68.5 28.2c-6.5 4.8-15.9 7.3-24 7.3-11.4 0-21.6-4.2-29.3-11.2-.6-.5-.1-1.3.7-.9 8.3 4.9 18.6 7.8 29.3 7.8 7.2 0 15.1-1.5 22.3-4.6 1.1-.5 2 .7.9 1.6z" fill="#FF9900"/>
+                <path d="M71 24.8c-.8-1.1-5.6-.5-7.7-.3-.6.1-.7-.5-.2-.9 3.8-2.7 10-1.9 10.7-1 .7.9-.2 7.2-3.7 10.2-.5.5-1.1.2-.8-.4.8-2 2.6-6.5 1.8-7.6z" fill="#FF9900"/>
+            </svg>
+            <div>
+                <div class="amz-logo-text">OHL</div>
+                <div class="amz-logo-sub">AI Hackathon</div>
+            </div>
+        </div>
+
+        <div class="amz-search">
+            <div class="amz-search-cat">All Slides</div>
+            <input class="amz-search-input" type="text" placeholder="Search hackathon topics..." readonly>
+            <div class="amz-search-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#131921" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+        </div>
+
+        <div class="amz-nav-links">
+            <div class="amz-nav-link">Hello, Builder<br><strong>Your Teams</strong></div>
+            <div class="amz-nav-link">Returns<br><strong>& Ideas</strong></div>
+            <div class="amz-cart">
+                <span class="amz-cart-count">3</span>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Tools
+            </div>
+        </div>
+    </div>
+
+    <!-- Sub Nav -->
+    <div class="amz-subnav">
+        <a href="#" class="active">☰ Today's Hackathon</a>
+        <a href="#">Deals of the Day</a>
+        <a href="#">AI Tools</a>
+        <a href="#">Prompt Engineering</a>
+        <a href="#">Teams & Themes</a>
+        <a href="#">Demo Time</a>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+    <div class="slide-container">
+
+        <!-- Slide 1: Intro -->
+        <div class="slide active" data-slide="1">
+            <div style="text-align: center;">
+                <div class="deal-badge">⚡ LIMITED TIME EVENT</div>
+                <h1 style="font-size: 4rem; margin-top: 12px;">OHL AI Hackathon</h1>
+                <p style="font-size: 1.3rem; color: var(--amz-gray); margin-top: 12px;">May 20, 2026 &bull; 11:00 AM – 3:00 PM UAE</p>
+                <div style="margin-top: 20px;">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">87 builders registered</span>
+                </div>
+                <p style="margin-top: 24px; font-size: 1.1rem; color: var(--amz-dark);">Build something real. In just one afternoon.</p>
+                <p style="font-size: 0.9rem; color: var(--amz-green); margin-top: 12px; font-weight: 500;">✓ In Stock — No technical experience needed</p>
+                <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center;">
+                    <button class="amz-btn" onclick="changeSlide(1)">Add to Cart →</button>
+                    <button class="amz-btn-orange" onclick="changeSlide(1)">Buy Now →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Goals of the Session -->
+        <div class="slide" data-slide="2">
+            <div class="breadcrumb">AI Events <span>›</span> Hackathons <span>›</span> OHL Team <span>›</span> <strong>Goals</strong></div>
+            <div style="max-width: 800px; text-align: center;">
+                <h2 style="font-weight: 400; font-size: 1.8rem; line-height: 1.4;">Goals of the Session</h2>
+                <p style="font-size: 1.1rem; color: var(--amz-gray); margin-top: 16px; line-height: 1.7;">You'll work in teams, try to solve a recurring business challenge, and use AI tools to improve a workflow and build a scrappy prototype. No technical experience needed.</p>
+            </div>
+            <div class="product-grid" style="margin-top: 32px;">
+                <div class="product-card">
+                    <span class="card-icon">🧠</span>
+                    <h3>Experiment Freely</h3>
+                    <p>Try AI tools in a creative, low-pressure environment</p>
+                    <div class="card-price">FREE</div>
+                </div>
+                <div class="product-card">
+                    <span class="card-icon">🤝</span>
+                    <h3>Collaborate Cross-Team</h3>
+                    <p>Work with people you don't usually work with</p>
+                    <div class="card-price">FREE</div>
+                </div>
+                <div class="product-card">
+                    <span class="card-icon">⚡</span>
+                    <h3>Ship Something Real</h3>
+                    <p>Build tangible prototypes — scrappy beats polished</p>
+                    <div class="card-price">FREE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Agenda for the Day -->
+        <div class="slide" data-slide="3">
+            <div class="breadcrumb">Your Orders <span>›</span> <strong>Track Delivery</strong></div>
+            <h2 style="font-weight: 400;">📦 Your Hackathon Delivery</h2>
+            <p style="color: var(--amz-green); font-weight: 500; margin-top: 8px;">Arriving Today by 3:00 PM</p>
+            <div class="delivery-timeline">
+                <div class="delivery-item">
+                    <span class="delivery-icon">📬</span>
+                    <span class="delivery-time">11:00</span>
+                    <span class="delivery-desc">Intro, Goals & Tools Overview — <em>Package dispatched</em></span>
+                </div>
+                <div class="delivery-item">
+                    <span class="delivery-icon">🎓</span>
+                    <span class="delivery-time">11:15</span>
+                    <span class="delivery-desc">AI Quest — 15min individual learning — <em>Scanning contents</em></span>
+                </div>
+                <div class="delivery-item">
+                    <span class="delivery-icon">🧊</span>
+                    <span class="delivery-time">11:30</span>
+                    <span class="delivery-desc">Ice Breaker — <em>Warming up</em></span>
+                </div>
+                <div class="delivery-item">
+                    <span class="delivery-icon">🏷️</span>
+                    <span class="delivery-time">11:40</span>
+                    <span class="delivery-desc">Teams & Theme Assignment — <em>Sorted at facility</em></span>
+                </div>
+                <div class="delivery-item">
+                    <span class="delivery-icon">🚚</span>
+                    <span class="delivery-time">11:50</span>
+                    <span class="delivery-desc">Hack Time — build, iterate, explore — <em>Out for delivery</em></span>
+                </div>
+                <div class="delivery-item">
+                    <span class="delivery-icon">☕</span>
+                    <span class="delivery-time">13:00</span>
+                    <span class="delivery-desc">Break — <em>Pit stop</em></span>
+                </div>
+                <div class="delivery-item">
+                    <span class="delivery-icon">🎤</span>
+                    <span class="delivery-time">13:15</span>
+                    <span class="delivery-desc">Team Presentations — 3–5 min per team — <em>Delivered!</em></span>
+                </div>
+                <div class="delivery-item">
+                    <span class="delivery-icon">⭐</span>
+                    <span class="delivery-time">14:45</span>
+                    <span class="delivery-desc">Wrap-up & Voting — <em>Leave a review</em></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: AI Quest -->
+        <div class="slide" data-slide="4">
+            <div class="breadcrumb">Learning <span>›</span> <strong>AI Quest — Individual Exploration</strong></div>
+            <div style="text-align: center; max-width: 800px;">
+                <div style="font-size: 4rem; margin-bottom: 16px;">🎓</div>
+                <h2 style="font-weight: 400; font-size: 2rem;">AI Quest</h2>
+                <p style="font-size: 1.2rem; color: var(--amz-gray); margin-top: 12px;">15 minutes to explore the tools on your own</p>
+            </div>
+            <div class="product-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 32px;">
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">🐙</span>
+                    <h3>Try Orcha</h3>
+                    <p>Build a simple workflow — chain 2 prompts together</p>
+                    <div style="margin-top: 8px;"><span class="prime-badge"><span class="check">✓</span> prime</span></div>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">🤖</span>
+                    <h3>Try AgentSpaces</h3>
+                    <p>Ask it to summarize a doc or brainstorm ideas</p>
+                    <div style="margin-top: 8px;"><span class="prime-badge"><span class="check">✓</span> prime</span></div>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">📈</span>
+                    <h3>Try QuickSight</h3>
+                    <p>Ask a question in natural language about your data</p>
+                    <div style="margin-top: 8px;"><span class="prime-badge"><span class="check">✓</span> prime</span></div>
+                </div>
+            </div>
+            <p style="margin-top: 24px; font-size: 0.9rem; color: var(--amz-teal); text-align: center;">⏱️ You have 15 minutes. Explore freely — no wrong answers!</p>
+        </div>
+
+        <!-- Slide 5: Focus Tools -->
+        <div class="slide" data-slide="5">
+            <div class="breadcrumb">Your Cart <span>›</span> <strong>AI Toolkit (3 items)</strong></div>
+            <h2 style="font-weight: 400;">Focus Tools</h2>
+            <p style="color: var(--amz-gray); font-size: 0.9rem; margin-top: 4px;">3 tools selected for your hackathon</p>
+            <div class="product-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 24px;">
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">🐙</span>
+                    <h3>Orcha</h3>
+                    <p>Multi-step AI workflow orchestration. Chain prompts, connect data sources, automate pipelines.</p>
+                    <div style="margin-top: 8px;"><span class="prime-badge"><span class="check">✓</span> prime</span></div>
+                    <p style="font-size: 0.75rem; color: var(--amz-teal); margin-top: 8px;">Requires local install</p>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">🤖</span>
+                    <h3>AgentSpaces</h3>
+                    <p>Conversational AI with deep reasoning. Summarize, generate, analyze, and brainstorm.</p>
+                    <div style="margin-top: 8px;"><span class="prime-badge"><span class="check">✓</span> prime</span></div>
+                    <p style="font-size: 0.75rem; color: var(--amz-teal); margin-top: 8px;">Web app — instant access</p>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">📈</span>
+                    <h3>QuickSight</h3>
+                    <p>AI-powered data visualization. Natural language queries, auto-generated dashboards.</p>
+                    <div style="margin-top: 8px;"><span class="prime-badge"><span class="check">✓</span> prime</span></div>
+                    <p style="font-size: 0.75rem; color: var(--amz-teal); margin-top: 8px;">Web app — instant access</p>
+                </div>
+            </div>
+            <div style="margin-top: 20px; text-align: right; max-width: 1100px; width: 100%;">
+                <span style="font-size: 0.9rem; color: var(--amz-gray);">Subtotal (3 tools): </span>
+                <span style="font-size: 1.2rem; color: var(--amz-red); font-weight: 600;">$0.00</span>
+                <span style="font-size: 0.8rem; color: var(--amz-green); margin-left: 8px;">FREE for OHL team</span>
+            </div>
+        </div>
+
+        <!-- Slide 6: Prompting Guide -->
+        <div class="slide" data-slide="6">
+            <div class="breadcrumb">Help & Customer Service <span>›</span> <strong>Prompting Guide</strong></div>
+            <h2 style="font-weight: 400; font-size: 1.8rem;">Prompting Guide</h2>
+            <p style="color: var(--amz-gray); font-size: 0.95rem; margin-top: 4px;">The quality of your output depends on the quality of your input.</p>
+            <div class="product-grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 24px;">
+                <div class="product-card" style="text-align: center; padding: 20px 16px;">
+                    <span class="card-icon">🎯</span>
+                    <h3>Be Specific</h3>
+                    <p>Clear goals get clear results</p>
+                </div>
+                <div class="product-card" style="text-align: center; padding: 20px 16px;">
+                    <span class="card-icon">📋</span>
+                    <h3>Give Context</h3>
+                    <p>Background helps AI understand</p>
+                </div>
+                <div class="product-card" style="text-align: center; padding: 20px 16px;">
+                    <span class="card-icon">🔄</span>
+                    <h3>Iterate</h3>
+                    <p>Refine and build on responses</p>
+                </div>
+                <div class="product-card" style="text-align: center; padding: 20px 16px;">
+                    <span class="card-icon">📐</span>
+                    <h3>Set Format</h3>
+                    <p>Tell it how you want output</p>
+                </div>
+            </div>
+            <div style="max-width: 800px; width: 100%; margin-top: 28px;">
+                <div class="prompt-box">
+                    <div class="prompt-label bad">❌ 1-Star Prompt</div>
+                    <div class="prompt-text">Tell me about our delivery performance</div>
+                </div>
+                <div class="prompt-box" style="margin-top: 12px; background: #f0fdf4; border-color: #bbf7d0;">
+                    <div class="prompt-label good">✅ 5-Star Prompt</div>
+                    <div class="prompt-text">You are a logistics analyst. Analyze last-mile delivery data for Q1 2026 in the UAE. Identify the top 3 root causes of late deliveries and suggest improvements. Format as a table: Issue | Impact (%) | Recommendation.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Ice Breaker -->
+        <div class="slide" data-slide="7">
+            <div class="breadcrumb">Social <span>›</span> <strong>Ice Breaker</strong></div>
+            <div style="text-align: center; max-width: 800px;">
+                <div style="font-size: 4rem; margin-bottom: 16px;">🧊</div>
+                <h2 style="font-weight: 400; font-size: 2.2rem;">Ice Breaker</h2>
+                <p style="font-size: 1.3rem; color: var(--amz-gray); margin-top: 16px; line-height: 1.6;">What is your biggest pain point at Amazon?</p>
+                <p style="font-size: 0.95rem; color: var(--amz-teal); margin-top: 20px;">Share your thoughts — we'll use these to shape the hackathon themes!</p>
+                <div style="margin-top: 32px; display: flex; gap: 12px; justify-content: center;">
+                    <button class="amz-btn-orange" style="font-size: 1rem; padding: 12px 32px;">💬 Join the Brainstorm Wall</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Teams and Themes -->
+        <div class="slide" data-slide="8">
+            <div class="breadcrumb">Hackathon <span>›</span> <strong>Teams & Themes</strong></div>
+            <h2 style="font-weight: 400;">Frequently Bought Together</h2>
+            <p style="color: var(--amz-gray); margin-top: 4px; font-size: 0.95rem;">Cross-functional groups of 4–6 people. Mixed skills, shared curiosity.</p>
+            <ul class="review-list" style="margin-top: 20px;">
+                <li><span class="r-icon">🎯</span> One business theme to explore together</li>
+                <li><span class="r-icon">🛠</span> Full access to all three AI tools</li>
+                <li><span class="r-icon">🧭</span> A champion/facilitator to guide your team</li>
+                <li><span class="r-icon">🎤</span> 3–5 minutes to demo what you built</li>
+                <li><span class="r-icon">🏆</span> A chance to win team bragging rights</li>
+            </ul>
+            <div class="product-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 24px; max-width: 900px;">
+                <div class="product-card">
+                    <div class="card-badge">Best Seller</div>
+                    <span class="card-icon">📊</span>
+                    <h3>Data Insights</h3>
+                    <p>Turn raw data into actionable dashboards</p>
+                </div>
+                <div class="product-card">
+                    <div class="card-badge">Amazon's Choice</div>
+                    <span class="card-icon">🔄</span>
+                    <h3>Process Automation</h3>
+                    <p>Identify repetitive workflows and automate them</p>
+                </div>
+                <div class="product-card">
+                    <div class="card-badge">Limited Time</div>
+                    <span class="card-icon">💬</span>
+                    <h3>Customer Experience</h3>
+                    <p>Improve how we serve and communicate</p>
+                </div>
+                <div class="product-card">
+                    <div class="card-badge">New Arrival</div>
+                    <span class="card-icon">📝</span>
+                    <h3>Content & Docs</h3>
+                    <p>Generate, summarize, or transform at scale</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Rules -->
+        <div class="slide" data-slide="9">
+            <div class="breadcrumb">Hackathon <span>›</span> <strong>Terms of Service</strong></div>
+            <h2 style="font-weight: 400; font-size: 1.6rem;">Terms & Conditions</h2>
+            <p style="color: var(--amz-gray); font-size: 0.85rem; margin-top: 4px;">By participating, you agree to the following ground rules:</p>
+            <ul class="review-list" style="margin-top: 16px;">
+                <li><span class="r-icon">🎯</span> Focus on impact, not polish — scrappy is fine</li>
+                <li><span class="r-icon">🤝</span> Everyone contributes — no spectators</li>
+                <li><span class="r-icon">🔒</span> No real customer PII in prompts</li>
+                <li><span class="r-icon">⏰</span> Time-box your ideas — ship something small</li>
+                <li><span class="r-icon">🎤</span> Be ready to demo in 3–5 minutes</li>
+                <li><span class="r-icon">🎉</span> Have fun — learning > perfection</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Hacking -->
+        <div class="slide" data-slide="10">
+            <div style="text-align: center;">
+                <div style="font-size: 5rem; margin-bottom: 20px;">🚀</div>
+                <h1 style="font-size: 3.5rem;">Hack Time!</h1>
+                <p style="font-size: 1.2rem; color: var(--amz-gray); margin-top: 16px;">Find your team. Pick your theme. Start building.</p>
+                <div style="margin-top: 32px; display: flex; gap: 12px; justify-content: center;">
+                    <span class="prime-badge" style="font-size: 0.8rem; padding: 6px 12px;">🐙 Orcha</span>
+                    <span class="prime-badge" style="font-size: 0.8rem; padding: 6px 12px;">🤖 AgentSpaces</span>
+                    <span class="prime-badge" style="font-size: 0.8rem; padding: 6px 12px;">📈 QuickSight</span>
+                </div>
+                <p style="margin-top: 24px; font-size: 0.9rem; color: var(--amz-teal);">Questions? Ask your team champion or ping Enrique.</p>
+                <div style="margin-top: 24px;">
+                    <button class="amz-btn-orange" style="font-size: 1rem; padding: 12px 32px;">⏱️ Start the Clock</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Break -->
+        <div class="slide" data-slide="11">
+            <div style="text-align: center;">
+                <div style="font-size: 5rem; margin-bottom: 20px;">☕</div>
+                <h1 style="font-size: 3rem;">Break Time</h1>
+                <p style="font-size: 1.2rem; color: var(--amz-gray); margin-top: 16px;">Grab a coffee, stretch, recharge.</p>
+                <p style="font-size: 1rem; color: var(--amz-dark); margin-top: 12px;">Presentations start in 15 minutes.</p>
+                <p style="font-size: 0.9rem; color: var(--amz-teal); margin-top: 24px;">💡 Use this time to finalize your demo — keep it to 3–5 minutes.</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Presentation -->
+        <div class="slide" data-slide="12">
+            <div class="breadcrumb">Your Orders <span>›</span> <strong>Write a Review</strong></div>
+            <h2 style="font-weight: 400; font-size: 1.6rem;">Presentation Time</h2>
+            <p style="color: var(--amz-gray); font-size: 0.9rem; margin-top: 4px;">Each team gets 3–5 minutes to present what they built.</p>
+            <div class="product-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 28px;">
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">💡</span>
+                    <h3>The Problem</h3>
+                    <p>What challenge did you tackle?</p>
+                    <div style="margin-top: 8px;"><span class="stars" style="font-size: 0.8rem;">★☆☆☆☆</span></div>
+                    <p style="font-size: 0.7rem; color: var(--amz-gray); margin-top: 4px;">Before AI</p>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">🛠</span>
+                    <h3>The Solution</h3>
+                    <p>What did you build? Show it live.</p>
+                    <div style="margin-top: 8px;"><span class="stars" style="font-size: 0.8rem;">★★★★★</span></div>
+                    <p style="font-size: 0.7rem; color: var(--amz-gray); margin-top: 4px;">After AI</p>
+                </div>
+                <div class="product-card" style="text-align: center;">
+                    <span class="card-icon">🚀</span>
+                    <h3>The Impact</h3>
+                    <p>How could this scale for the team?</p>
+                    <div style="margin-top: 8px;"><span class="stars" style="font-size: 0.8rem;">★★★★★</span></div>
+                    <p style="font-size: 0.7rem; color: var(--amz-gray); margin-top: 4px;">Future state</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 32px;">
+                <div style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 2rem;">✓</div>
+                <p style="color: var(--amz-green); font-weight: 600; font-size: 1rem;">Good luck! Show us what you built 🎉</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="bottom-nav-btn" onclick="changeSlide(-1)">← Previous</button>
+        <span class="bottom-nav-counter" id="counter">Slide 1 of 12</span>
+        <button class="bottom-nav-btn orange" onclick="changeSlide(1)">Next Step →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                slide.classList.remove('active', 'prev');
+            });
+
+            const target = document.querySelector(`[data-slide="${n}"]`);
+            if (target) target.classList.add('active');
+
+            slides.forEach(slide => {
+                const num = parseInt(slide.dataset.slide);
+                if (num < n) slide.classList.add('prev');
+            });
+
+            document.getElementById('counter').textContent = `Slide ${n} of ${totalSlides}`;
+            document.getElementById('progress').style.width = `${(n / totalSlides) * 100}%`;
+
+            // Update search bar placeholder based on slide
+            const searchInput = document.querySelector('.amz-search-input');
+            const topics = [
+                'Search hackathon topics...',
+                'Goals of the session...',
+                'Track my hackathon delivery...',
+                'AI Quest — explore the tools...',
+                'View AI tools in cart...',
+                'How to write good prompts...',
+                'Ice breaker time...',
+                'Teams and themes...',
+                'Hackathon ground rules...',
+                'Hack time! Start building...',
+                'Break — grab a coffee...',
+                'Presentation time!'
+            ];
+            if (searchInput) searchInput.placeholder = topics[n - 1] || '';
+        }
+
+        function changeSlide(dir) {
+            currentSlide += dir;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+        });
+
+        let touchX = 0;
+        document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+        document.addEventListener('touchend', e => {
+            const diff = touchX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+        });
+
+        showSlide(1);
+    </script>
+</body>
+</html>
